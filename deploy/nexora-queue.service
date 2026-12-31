@@ -1,0 +1,12 @@
+[Unit]
+Description=Nexora queue worker
+After=network.target mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/nexora/backend
+ExecStart=/usr/bin/php artisan queue:work --sleep=2 --tries=3 --max-time=3600
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

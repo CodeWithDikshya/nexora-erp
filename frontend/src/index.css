@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/public-sans';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f4f6f5;
+  --surface: #ffffff;
+  --foreground: #16211e;
+  --muted: #eaeeec;
+  --muted-foreground: #56645f;
+  --border: #d9e0dd;
+  --input: #b9c5c0;
+  --primary: #0f6350;
+  --primary-foreground: #ffffff;
+  --ring: #0f7a63;
+  --danger: #b3261e;
+  --danger-soft: #fbeae8;
+  --warning: #8a4f00;
+  --warning-soft: #fdf0d9;
+  --success: #17653f;
+  --success-soft: #e1f2e8;
+  --info: #1f5380;
+  --info-soft: #e4eef7;
+  --sidebar: #12342d;
+  --sidebar-foreground: #c9d8d3;
+  --sidebar-active: #1d4a40;
+  --chart-in: #00856a;
+  --chart-out: #c2741a;
+}
+
+.dark {
+  --background: #0f1514;
+  --surface: #161c1b;
+  --foreground: #e6ecea;
+  --muted: #222b29;
+  --muted-foreground: #9aaaa5;
+  --border: #2b3634;
+  --input: #465350;
+  --primary: #2f9d83;
+  --primary-foreground: #06120f;
+  --ring: #48b99e;
+  --danger: #f2938b;
+  --danger-soft: #3b1d1b;
+  --warning: #e8b45c;
+  --warning-soft: #372a13;
+  --success: #74cf9c;
+  --success-soft: #16301f;
+  --info: #8bbde6;
+  --info-soft: #172a3a;
+  --sidebar: #0b1f1b;
+  --sidebar-foreground: #b4c6c0;
+  --sidebar-active: #17382f;
+  --chart-in: #1f9e82;
+  --chart-out: #c98127;
+}
+
+@theme inline {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-active: var(--sidebar-active);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
